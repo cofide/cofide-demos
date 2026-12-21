@@ -19,11 +19,15 @@ check-deps:
     done
     echo "All dependencies installed"
 
-build-demos: build-ping-pong build-ping-pong-mesh build-ping-pong-cofide build-aws-oidc build-gcp-oidc build-ping-pong-jwt build-ping-pong-exchange
+build-demos: build-ping-pong build-ping-pong-pqc build-ping-pong-mesh build-ping-pong-cofide build-aws-oidc build-gcp-oidc build-ping-pong-jwt build-ping-pong-exchange
 
 build-ping-pong:
   ko build --platform=$COFIDE_DEMOS_PLATFORMS github.com/cofide/cofide-demos/workloads/ping-pong/ping-pong-server -B -t $RELEASE_TAG
   ko build --platform=$COFIDE_DEMOS_PLATFORMS github.com/cofide/cofide-demos/workloads/ping-pong/ping-pong-client -B -t $RELEASE_TAG
+
+build-ping-pong-pqc:
+  ko build --platform=$COFIDE_DEMOS_PLATFORMS github.com/cofide/cofide-demos/workloads/ping-pong-pqc/ping-pong-pqc-server -B -t $RELEASE_TAG
+  ko build --platform=$COFIDE_DEMOS_PLATFORMS github.com/cofide/cofide-demos/workloads/ping-pong-pqc/ping-pong-pqc-client -B -t $RELEASE_TAG
 
 build-ping-pong-mesh:
   ko build --platform=$COFIDE_DEMOS_PLATFORMS github.com/cofide/cofide-demos/workloads/ping-pong-mesh/ping-pong-mesh-server -B -t $RELEASE_TAG

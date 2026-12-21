@@ -13,6 +13,7 @@ just build-demos
 
 # Build individual demo variants
 just build-ping-pong
+just build-ping-pong-pqc
 just build-ping-pong-mesh
 just build-ping-pong-cofide
 just build-ping-pong-jwt
@@ -37,6 +38,7 @@ This repo contains demo applications showcasing [Cofide](https://www.cofide.io) 
 | Variant | Auth Mechanism | Notes |
 |---------|---------------|-------|
 | `ping-pong` | SPIFFE mTLS (X.509 SVIDs) | Reference implementation; includes Prometheus metrics |
+| `ping-pong-pqc` | SPIFFE mTLS + optional JWT-SVID (PQC) | Hybrid PQ KEM enforcement, ML-DSA SVID/chain telemetry, and `MAX_HEADER_BYTES` check |
 | `ping-pong-jwt` | SPIFFE JWT-SVIDs over HTTP | Uses Bearer tokens; server returns its own SPIFFE ID |
 | `ping-pong-mesh` | Plain HTTP | No auth; intended for use behind a service mesh |
 | `ping-pong-cofide` | SPIFFE mTLS via Cofide SDK | Uses `cofide-sdk-go` for XDS service discovery |
